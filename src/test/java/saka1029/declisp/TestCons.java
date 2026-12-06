@@ -45,8 +45,11 @@ public class TestCons {
         Env env = defaultEnv();
         Env nameSpace = new Env(env);
         nameSpace.define(sym("+"), eval(env,"(lambda (a b) (+ (* 10 a) b))"));
+        nameSpace.define(sym("var"), dec(3));
         env.define(sym("nameSpace"), nameSpace);
+        assertEquals(dec(3), eval(env, "(nameSpace . var)"));
         assertEquals(dec(12), eval(env, "(nameSpace + 1 2)"));
+        assertEquals("(closure (a b) (+ (* 10 a) b))", eval(env, "(nameSpace . +)").toString());
     }
 
 }

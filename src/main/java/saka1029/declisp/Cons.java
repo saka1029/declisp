@@ -27,6 +27,8 @@ public record Cons(Expr car, Expr cdr) implements Expr {
         }
         if (head instanceof Applicable app)
             return app.apply(body, env);
+        else if (head instanceof Env nameSpace)
+            return body.eval(nameSpace);
         else
             throw new DecLispException("cannot apply '%s' to '%s'", head, body);
     }
