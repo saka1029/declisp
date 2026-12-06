@@ -19,10 +19,16 @@ public record Cons(Expr car, Expr cdr) implements Expr {
     @Override
     public Expr eval(Env env) {
         Expr head = car.eval(env);
+        Expr body = cdr;
+        // resolve name spaces
+        while (head instanceof Env nameSpace && body instanceof Cons cons) {
+            head = cons.car.eval(nameSpace);
+            body = cons.cdr;
+        }
         if (head instanceof Applicable app)
-            return app.apply(cdr, env);
+            return app.apply(body, env);
         else
-            throw new DecLispException("cannot apply '%s' to '%s'", head, cdr);
+            throw new DecLispException("cannot apply '%s' to '%s'", head, body);
     }
 
     @Override

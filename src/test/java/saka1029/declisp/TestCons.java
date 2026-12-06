@@ -38,7 +38,15 @@ public class TestCons {
         } catch (DecLispException x) {
             assertEquals("cannot apply '()' to '(1)'", x.getMessage());
         }
+    }
 
+    @Test
+    public void testEvalNameSpace() {
+        Env env = defaultEnv();
+        Env nameSpace = new Env(env);
+        nameSpace.define(sym("+"), eval(env,"(lambda (a b) (+ (* 10 a) b))"));
+        env.define(sym("nameSpace"), nameSpace);
+        assertEquals(dec(12), eval(env, "(nameSpace + 1 2)"));
     }
 
 }

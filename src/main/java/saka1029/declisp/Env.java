@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
 
-public class Env {
+public class Env implements Expr {
     final Map<Symbol, Expr> map = new HashMap<>();
     final Map<Symbol, Help> help = new HashMap<>();
     final Env prev;
@@ -78,6 +78,11 @@ public class Env {
         return all.values().stream()
             .sorted(Comparator.comparing(h -> h.name().value()))
             .toList();
+    }
+
+    @Override
+    public Expr eval(Env env) {
+        return this;
     }
 
     @Override
