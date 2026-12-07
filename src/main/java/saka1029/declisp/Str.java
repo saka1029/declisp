@@ -54,7 +54,7 @@ public class Str implements Expr {
     }
 
     @Override
-    public String string() {
+    public String printString() {
         return toRawString();
     }
 }
