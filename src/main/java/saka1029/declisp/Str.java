@@ -9,6 +9,11 @@ public class Str implements Expr {
     }
 
     @Override
+    public Expr eval(Env env) {
+        return this;
+    }
+
+    @Override
     public boolean equals(Object obj) {
         return obj instanceof Str str
             && str.value.equals(value);
