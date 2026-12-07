@@ -49,6 +49,14 @@ public class TestCons {
         env.define(sym("nameSpace"), nameSpace);
         assertEquals(dec(3), eval(env, "(nameSpace . var)"));
         assertEquals(dec(12), eval(env, "(nameSpace + 1 2)"));
+        // 先頭のnameSpaceは次のsetを検索するためだけに使用するので、
+        // 変数varはスコープ外になる。
+        try {
+            assertEquals(dec(12), eval(env, "(nameSpace set var 100)"));
+            fail();
+        } catch (DecLispException x) {
+            assertEquals("Env.set(): symbol 'var' not found", x.getMessage());
+        }
         assertEquals("(closure (a b) (+ (* 10 a) b))", eval(env, "(nameSpace . +)").toString());
     }
 
