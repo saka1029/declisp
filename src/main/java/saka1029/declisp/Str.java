@@ -4,8 +4,15 @@ public class Str implements Expr {
 
     public final String value;
 
+    public static void test(Str s) {
+        System.out.println("value=" + s.value);
+        System.out.println("toString=" + s.toString());
+        System.out.println("toRawString=" + s.toRawString());
+    }
+
     public Str(String value) {
         this.value = value;
+        test(this);
     }
 
     @Override

@@ -50,6 +50,7 @@ public class TestReader {
         String str = "\"a\\nb\\rc\\bd\\fe\\tf\\\\g\\'h\\\"i\"";
         assertEquals(str("a\nb\rc\bd\fe\tf\\g\'h\"i"), read(str));
         assertEquals(str, read(str).toString());
+        assertEquals("\"ab\\n\"", read("\"ab\\n\"").toString());
         assertEquals("a\nb\rc\bd\fe\tf\\g\'h\"i", ((Str)read(str)).toRawString());
         try {
             read("😀");
