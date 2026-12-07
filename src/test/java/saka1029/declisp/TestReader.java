@@ -46,6 +46,11 @@ public class TestReader {
         assertEquals(dec(0.1234), read("12.34e-2"));
         assertEquals(dec(1234), read("12.34e+2"));
         assertEquals(sym(","), read(","));
+        assertEquals(str("abc"), read("  \"abc\" "));
+        String str = "\"a\\nb\\rc\\bd\\fe\\tf\\\\g\\'h\\\"i\"";
+        assertEquals(str("a\nb\rc\bd\fe\tf\\g\'h\"i"), read(str));
+        assertEquals(str, read(str).toString());
+        assertEquals("a\nb\rc\bd\fe\tf\\g\'h\"i", ((Str)read(str)).toRawString());
         try {
             read("😀");
             fail();

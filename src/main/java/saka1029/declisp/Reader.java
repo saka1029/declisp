@@ -122,6 +122,42 @@ public class Reader {
         return new Dec(bigDec(buffer.stringButLast()));
     }
 
+    Str parseString() {
+        get();    // skip '"'
+        StringBuilder sb = new StringBuilder();
+        L: while (true) {
+            switch (ch) {
+                case -1:
+                    throw new DecLispException("unexpected EOF");
+                case '\n': case '\r':
+                    throw new DecLispException("unexpected new line");
+                case '\"':
+                    get();  // skip '"'
+                    break L;
+                case '\\':
+                    get();  // skip '\\'
+                    sb.append(switch (ch) {
+                        case 'n' -> "\n";
+                        case 'r' -> "\r";
+                        case 'b' -> "\b";
+                        case 'f' -> "\f";
+                        case 't' -> "\t";
+                        case '\\' -> "\\";
+                        case '\'' -> "\'";
+                        case '"' -> "\"";
+                        default -> throw new DecLispException("unknown escape char '\\%s'",
+                            Character.toString(ch));
+                    });
+                    break;
+                default:
+                    sb.appendCodePoint(ch);
+                    break;
+            }
+            get();
+        }
+        return new Str(sb.toString());
+    }
+
     static boolean isSymbolFirst(int ch) {
         return switch (ch) {
             case -1, '(', ')' -> false;
@@ -159,6 +195,8 @@ public class Reader {
             return isDigit(get()) ? parseDecimal() : parseSymbol();
         else if (ch == '-')
             return isDigit(get()) ? parseDecimal() : parseSymbol();
+        else if (ch == '"')
+            return parseString();
         else if (isDigit(ch))
             return parseDecimal();
         else if (isSymbolFirst(ch))

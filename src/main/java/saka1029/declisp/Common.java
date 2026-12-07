@@ -85,6 +85,7 @@ public class Common {
 
     public static boolean bool(Expr e) { return !e.equals(Bool.F); }
     public static Bool bool(boolean b) { return b ? Bool.T : Bool.F; }
+    public static Str str(String s) { return new Str(s); }
 
     public static Procedure procedure(Expr e) { return e.cast(Procedure.class); }
     // public static Applicable applicable(Expr e) { return e.cast(Applicable.class); }
