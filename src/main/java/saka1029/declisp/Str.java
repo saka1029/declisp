@@ -12,7 +12,7 @@ public class Str implements Expr {
 
     public Str(String value) {
         this.value = value;
-        test(this);
+        // test(this);
     }
 
     @Override
