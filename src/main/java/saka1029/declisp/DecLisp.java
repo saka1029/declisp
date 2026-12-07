@@ -103,9 +103,13 @@ public class DecLisp {
         }, VT.special, "search", "searchを含む関数の説明を表示する。");
         ENV.define(sym("set"), (Applicable) (args, e) -> e.set(symbol(car(args)), car(cdr(args)).eval(e)),
             VT.special, "グローバル変数 値", "グローバル変数に値を代入する。");
-        ENV.define(sym("print"), (Procedure) args -> ENV.print(car(args)),
+        ENV.define(sym("print"), (Procedure) args -> ENV.print(args.stream()
+            .map(x -> x.string())
+            .collect(Collectors.joining())),
             VT.special, "値", "値を印刷する。(改行なし)");
-        ENV.define(sym("println"), (Procedure) args -> ENV.println(car(args)),
+        ENV.define(sym("println"), (Procedure) args -> ENV.println(args.stream()
+            .map(x -> x.string())
+            .collect(Collectors.joining())),
             VT.special, "値", "値を印刷する。(改行あり)");
     }
 

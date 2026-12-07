@@ -52,4 +52,9 @@ public class Str implements Expr {
     public String toRawString() {
         return value;
     }
+
+    @Override
+    public String string() {
+        return toRawString();
+    }
 }

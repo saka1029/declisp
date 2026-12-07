@@ -89,4 +89,8 @@ public interface Expr extends Iterable<Expr>, Comparable<Expr> {
     default int compareTo(Expr arg0) {
         throw new DecLispException("cannot compare '%s' to '%s'", this, arg0);
     }
+
+    default String string() {
+        return toString();
+    }
 }
