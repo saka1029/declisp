@@ -228,7 +228,7 @@ public class Problem {
             NoSuchMethodException, SecurityException,
             ClassNotFoundException, CompileError,
             InstantiationException, IllegalArgumentException,
-            JavaCompilerInMemory.CompileError {
+            CompileError {
         String generatedSource = generate();
         return (Solver)JavaCompilerInMemory.compile(className, generatedSource, OPTIONS)
             .getDeclaredConstructor()
