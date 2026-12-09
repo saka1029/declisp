@@ -21,9 +21,9 @@ import java.util.function.IntConsumer;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import saka1029.csp.FukumenParser;
-import saka1029.csp.Problem;
-import saka1029.csp.JavaCompilerInMemory.CompileError;
+import saka1029.declisp.csp.FukumenParser;
+import saka1029.declisp.csp.Problem;
+import saka1029.declisp.csp.JavaCompilerInMemory.CompileError;
 
 import static ch.obermuhlner.math.big.BigDecimalMath.*;
 import static saka1029.declisp.lisp.Common.*;
