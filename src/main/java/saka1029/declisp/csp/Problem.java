@@ -105,7 +105,7 @@ public class Problem {
             if (outImport)
                 w.println();
             w.printf("%n");
-            w.printf("public class %s implements saka1029.declisp.csp.Solver {%n", className);
+            w.printf("public class %s implements %s {%n", className, Solver.class.getName());
             w.printf("%n");
             w.printf("    java.util.function.Consumer<String> out = System.out::println;%n");
             w.printf("%n");
