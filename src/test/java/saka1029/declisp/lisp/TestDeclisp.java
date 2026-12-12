@@ -914,4 +914,11 @@ public class TestDeclisp {
             assertEquals("index '3' out of bounds", x.getMessage());
         }
     }
+
+    @Test
+    public void testBase() {
+        Env env = defaultEnv();
+            assertEquals(str("10000000000"), eval(env, "(base 1024 2)"));
+            assertEquals(str("65535"), eval(env, "(base 16bffff 10)"));
+    }
 }

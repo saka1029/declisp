@@ -103,14 +103,6 @@ public class DecLisp {
         }, VT.special, "search", "searchを含む関数の説明を表示する。");
         ENV.define(sym("set"), (Applicable) (args, e) -> e.set(symbol(car(args)), car(cdr(args)).eval(e)),
             VT.special, "グローバル変数 値", "グローバル変数に値を代入する。");
-        ENV.define(sym("print"), (Procedure) args -> ENV.print(args.stream()
-            .map(x -> x.printString())
-            .collect(Collectors.joining())),
-            VT.special, "値", "値を印刷する。(改行なし)");
-        ENV.define(sym("println"), (Procedure) args -> ENV.println(args.stream()
-            .map(x -> x.printString())
-            .collect(Collectors.joining())),
-            VT.special, "値", "値を印刷する。(改行あり)");
     }
 
     static {
@@ -1161,6 +1153,14 @@ public class DecLisp {
     }
 
     static {    // Str
+        ENV.define(sym("print"), (Procedure) args -> ENV.print(args.stream()
+            .map(x -> x.printString())
+            .collect(Collectors.joining())),
+            VT.special, "値", "値を印刷する。(改行なし)");
+        ENV.define(sym("println"), (Procedure) args -> ENV.println(args.stream()
+            .map(x -> x.printString())
+            .collect(Collectors.joining())),
+            VT.special, "値", "値を印刷する。(改行あり)");
         ENV.define(sym("base"), (Procedure) args -> {
             BigInteger n = bigInt(car(args));
             int radix = toInt(dec(car(cdr(args))));
@@ -1168,7 +1168,7 @@ public class DecLisp {
         }, VT.procedure, "数字 進数", "数字を進数表現の文字列に変換する。");
         ENV.define(sym("cat"), (Procedure) args -> {
             return new Str(args.stream()
-                .map(x -> x instanceof Str s ? s.value : x.toString())
+                .map(x -> x.printString())
                 .collect(Collectors.joining()));
         }, VT.procedure, "要素...", "要素を文字列として連結する。");
     }
