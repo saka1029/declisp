@@ -1160,12 +1160,17 @@ public class DecLisp {
         });
     }
 
-    static {
+    static {    // Str
         ENV.define(sym("base"), (Procedure) args -> {
             BigInteger n = bigInt(car(args));
             int radix = toInt(dec(car(cdr(args))));
             return new Str(n.toString(radix));
         }, VT.procedure, "数字 進数", "数字を進数表現の文字列に変換する。");
+        ENV.define(sym("cat"), (Procedure) args -> {
+            return new Str(args.stream()
+                .map(x -> x instanceof Str s ? s.value : x.toString())
+                .collect(Collectors.joining()));
+        }, VT.procedure, "要素...", "要素を文字列として連結する。");
     }
 
     public static Env defaultEnv() {
