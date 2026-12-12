@@ -1160,6 +1160,14 @@ public class DecLisp {
         });
     }
 
+    static {
+        ENV.define(sym("base"), (Procedure) args -> {
+            BigInteger n = bigInt(car(args));
+            int radix = toInt(dec(car(cdr(args))));
+            return new Str(n.toString(radix));
+        }, VT.procedure, "数字 進数", "数字を進数表現の文字列に変換する。");
+    }
+
     public static Env defaultEnv() {
         return ENV;
     }
