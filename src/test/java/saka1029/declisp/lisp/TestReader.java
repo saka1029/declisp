@@ -29,7 +29,7 @@ public class TestReader {
             new Reader("(a b").read();
             fail();
         } catch (DecLispEOFException x) {
-            assertEquals("Reader.parseList(): Unexpected EOF", x.getMessage());
+            assertEquals("unexpected EOF", x.getMessage());
         }
     }
 
@@ -84,7 +84,7 @@ public class TestReader {
             new Reader("%ca".formatted(highSurrogate)).read();
             fail();
         } catch (DecLispException x) {
-            assertEquals("Reader.readCodePoint(): invalid surrogate pair", x.getMessage());
+            assertEquals("invalid surrogate pair", x.getMessage());
         }
     }
 
@@ -94,7 +94,7 @@ public class TestReader {
             new Reader("( 1 . x x").read();
             fail();
         } catch (DecLispException x) {
-            assertEquals("Reader.parseList(): ')' expected", x.getMessage());
+            assertEquals("')' expected", x.getMessage());
         }
     }
 

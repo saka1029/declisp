@@ -80,7 +80,7 @@ public class Reader {
             }
             Expr e = read();
             if (e == EOF)
-                throw new DecLispEOFException("Unexpected EOF");
+                throw new DecLispEOFException("unexpected EOF");
             list.addLast(e);
         }
     }
@@ -221,7 +221,7 @@ public class Reader {
         else if (isSymbolFirst(ch))
             return parseSymbol();
         else 
-            throw new DecLispException("Unexpected character '0x%x'", ch);
+            throw new DecLispException("unexpected character '0x%x'", ch);
     }
 
     public Expr read() {
