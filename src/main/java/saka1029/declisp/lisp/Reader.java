@@ -119,6 +119,8 @@ public class Reader {
             while (isDigit(ch))
                 get();
         }
+        if (ch != -1 && ch != '(' && ch!= ')' && !Character.isWhitespace(ch))
+            throw new DecLispEOFException("invalid character after '%s'", buffer.stringButLast());
         return new Dec(bigDec(buffer.stringButLast()));
     }
 
@@ -183,7 +185,7 @@ public class Reader {
         };
     }
 
-    public Expr read() {
+    Expr readElement() {
         spaces();
         if (ch == -1)
             return EOF;
@@ -203,5 +205,15 @@ public class Reader {
             return parseSymbol();
         else 
             throw new DecLispException("Reader.read(): Unexpected character '0x%x'", ch);
+    }
+
+    public Expr read() {
+        Expr result = readElement();
+        // if (ch != -1) {
+        //     while (ch != -1)
+        //         get();
+        //     // throw new DecLispException("extra string '%s'", buffer.stringButLast());
+        // }
+        return result;
     }
 }

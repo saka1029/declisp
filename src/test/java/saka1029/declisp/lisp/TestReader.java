@@ -61,6 +61,16 @@ public class TestReader {
         }
     }
 
+    @Test
+    public void testReadDecimalError() {
+        try {
+            read("(123xy)");
+            fail();
+        } catch (DecLispException x) {
+            assertEquals("invalid character after '123'", x.getMessage());
+        }
+    }
+
     @Test 
     public void testReadCodePoint() {
         String s = "𩸽";
@@ -90,7 +100,12 @@ public class TestReader {
 
     @Test
     public void testReadNoSpaces() {
-        assertEquals(list(dec(12), sym("𩸽")), read("(12𩸽)"));
+        try {
+            read("(12𩸽)");
+            fail();
+        } catch (DecLispException x) {
+            assertEquals("invalid character after '12'", x.getMessage());
+        }
     }
 
     @Test
