@@ -136,7 +136,7 @@ public class Reader {
             }
             value = bigDec(buffer.stringButLast());
         }
-        if (ch != -1 && ch != '(' && ch!= ')' && !Character.isWhitespace(ch))
+        if (ch != -1 && ch != '\'' && ch != '(' && ch!= ')' && !Character.isWhitespace(ch))
             throw new DecLispException("invalid character '%s'", Character.toString(ch));
         return new Dec(value);
     }
