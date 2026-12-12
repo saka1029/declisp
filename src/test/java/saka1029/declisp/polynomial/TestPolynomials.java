@@ -235,7 +235,7 @@ public class TestPolynomials {
             assertEquals("unexpected char '%'", x.getMessage());
         }
         try {
-            System.out.println(pol("x %"));
+            pol("x %");
             fail();
         } catch (PolException x) {
             assertEquals("extra string '%'", x.getMessage());

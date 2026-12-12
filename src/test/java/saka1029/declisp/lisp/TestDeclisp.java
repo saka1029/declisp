@@ -921,4 +921,11 @@ public class TestDeclisp {
             assertEquals(str("10000000000"), eval(env, "(base 1024 2)"));
             assertEquals(str("65535"), eval(env, "(base 16bffff 10)"));
     }
+
+    @Test
+    public void testCat() {
+        Env env = defaultEnv();
+            assertEquals(str("a\nbc"), eval(env, "(cat \"a\\nbc\")"));
+            assertEquals(str("1024 + 2"), eval(env, "(cat 1024 \" + \" 2)"));
+    }
 }
