@@ -67,7 +67,7 @@ public class TestReader {
             read("(123xy)");
             fail();
         } catch (DecLispException x) {
-            assertEquals("invalid character after '123'", x.getMessage());
+            assertEquals("invalid character 'x'", x.getMessage());
         }
     }
 
@@ -104,7 +104,7 @@ public class TestReader {
             read("(12𩸽)");
             fail();
         } catch (DecLispException x) {
-            assertEquals("invalid character after '12'", x.getMessage());
+            assertEquals("invalid character '𩸽'", x.getMessage());
         }
     }
 

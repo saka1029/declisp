@@ -33,7 +33,7 @@ public class Reader {
         if (lo == -1)
             return -1;
         if (!Character.isLowSurrogate((char)lo))
-            throw new DecLispException("Reader.readCodePoint(): invalid surrogate pair");
+            throw new DecLispException("invalid surrogate pair");
         return Character.toCodePoint((char)hi, (char)lo);
     }
 
@@ -72,13 +72,13 @@ public class Reader {
                 list.add(read());
                 spaces();
                 if (ch != ')')
-                    throw new DecLispException("Reader.parseList(): ')' expected");
+                    throw new DecLispException("')' expected");
                 clearGet(); // skip ')'
                 return listDot(list);
             }
             Expr e = read();
             if (e == EOF)
-                throw new DecLispEOFException("Reader.parseList(): Unexpected EOF");
+                throw new DecLispEOFException("Unexpected EOF");
             list.addLast(e);
         }
     }
@@ -120,7 +120,7 @@ public class Reader {
                 get();
         }
         if (ch != -1 && ch != '(' && ch!= ')' && !Character.isWhitespace(ch))
-            throw new DecLispEOFException("invalid character after '%s'", buffer.stringButLast());
+            throw new DecLispException("invalid character '%s'", Character.toString(ch));
         return new Dec(bigDec(buffer.stringButLast()));
     }
 
@@ -204,7 +204,7 @@ public class Reader {
         else if (isSymbolFirst(ch))
             return parseSymbol();
         else 
-            throw new DecLispException("Reader.read(): Unexpected character '0x%x'", ch);
+            throw new DecLispException("Unexpected character '0x%x'", ch);
     }
 
     public Expr read() {
