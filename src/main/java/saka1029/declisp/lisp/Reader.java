@@ -4,6 +4,8 @@ import static saka1029.declisp.lisp.Common.*;
 
 import java.io.IOException;
 import java.io.StringReader;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -105,23 +107,38 @@ public class Reader {
      * Digits: Digit { Digit }
     */
     Dec parseDecimal() {
+        BigDecimal value;
         while (isDigit(ch))
             get();
-        if (ch == '.') {
-            get();
-            while (isDigit(ch))
+        if (ch == 'b' || ch == 'B') {
+            int base = Integer.parseInt(buffer.stringButLast());
+            if (base > 36)
+                throw new DecLispException("base must <= 36 but '%d'", base);
+            clearGet();  // skip 'b'
+            int pos = buffer.next;
+            while (Character.digit(ch, base) != -1)
                 get();
-        }
-        if (ch == 'E' || ch == 'e') {
-            get();
-            if (ch == '+' || ch == '-')
+            if (buffer.next == pos)
+                throw new DecLispException("base %d digits expected after 'b'", base);
+            value = new BigDecimal(new BigInteger(buffer.stringButLast(), base));
+        } else {
+            if (ch == '.') {
                 get();
-            while (isDigit(ch))
+                while (isDigit(ch))
+                    get();
+            }
+            if (ch == 'E' || ch == 'e') {
                 get();
+                if (ch == '+' || ch == '-')
+                    get();
+                while (isDigit(ch))
+                    get();
+            }
+            value = bigDec(buffer.stringButLast());
         }
         if (ch != -1 && ch != '(' && ch!= ')' && !Character.isWhitespace(ch))
             throw new DecLispException("invalid character '%s'", Character.toString(ch));
-        return new Dec(bigDec(buffer.stringButLast()));
+        return new Dec(value);
     }
 
     Str parseString() {
