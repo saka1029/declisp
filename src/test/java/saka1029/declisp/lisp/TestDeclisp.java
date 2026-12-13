@@ -934,6 +934,7 @@ public class TestDeclisp {
     public void testPolynomail() {
         Env env = defaultEnv();
         assertEquals(str("+2x+2"), eval(env, "(p+ \"x+1\" \"x+1\")"));
+        assertEquals(str("+3x+3y"), eval(env, "(p+ \"2x+y\" \"x+2y\")"));
         assertEquals(str("+x^2+2x+1"), eval(env, "(p* \"x+1\" \"x+1\")"));
         assertEquals(str("+x^3+3x^2+3x+1"), eval(env, "(p^ \"x+1\" 3)"));
         assertEquals(str("+x^4+4x^3+6x^2+4x+1"), eval(env, "(p^ \"x+1\" 4)"));
