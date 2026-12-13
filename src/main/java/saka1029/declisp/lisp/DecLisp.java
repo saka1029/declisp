@@ -24,6 +24,7 @@ import java.util.stream.IntStream;
 import saka1029.declisp.csp.FukumenParser;
 import saka1029.declisp.csp.Problem;
 import saka1029.declisp.csp.JavaCompilerInMemory.CompileError;
+import static saka1029.declisp.polynomial.Polynomials.*;
 
 import static ch.obermuhlner.math.big.BigDecimalMath.*;
 import static saka1029.declisp.lisp.Common.*;
@@ -1171,6 +1172,25 @@ public class DecLisp {
                 .map(x -> x.printString())
                 .collect(Collectors.joining()));
         }, VT.procedure, "要素...", "要素を文字列として連結する。");
+    }
+
+    static {    // Polynomial
+        ENV.define(sym("p+"), (Procedure) args -> {
+            Pol[] pols = args.stream()
+                .peek(x -> { if (!(x instanceof Str)) throw new DecLispException("string required"); })
+                .map(x -> pol(x.printString()))
+                .toArray(Pol[]::new);
+            Pol pol = add(pols);
+            return new Str(pol.toBinaryString());
+        }, VT.procedure, "多項式...", "多項式を足す。");
+        ENV.define(sym("p*"), (Procedure) args -> {
+            Pol[] pols = args.stream()
+                .peek(x -> { if (!(x instanceof Str)) throw new DecLispException("string required"); })
+                .map(x -> pol(x.printString()))
+                .toArray(Pol[]::new);
+            Pol pol = mult(pols);
+            return new Str(pol.toBinaryString());
+        }, VT.procedure, "多項式...", "多項式の積を求める。");
     }
 
     public static Env defaultEnv() {

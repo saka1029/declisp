@@ -925,7 +925,15 @@ public class TestDeclisp {
     @Test
     public void testCat() {
         Env env = defaultEnv();
-            assertEquals(str("a\nbc"), eval(env, "(cat \"a\\nbc\")"));
-            assertEquals(str("1024 + 2"), eval(env, "(cat 1024 \" + \" 2)"));
+        assertEquals(str("a\nbc"), eval(env, "(cat \"a\\nbc\")"));
+        assertEquals(str("1024 + 2"), eval(env, "(cat 1024 \" + \" 2)"));
+    }
+
+
+    @Test
+    public void testPolynomail() {
+        Env env = defaultEnv();
+        assertEquals(str("+2x+2"), eval(env, "(p+ \"x+1\" \"x+1\")"));
+        assertEquals(str("+x^2+2x+1"), eval(env, "(p* \"x+1\" \"x+1\")"));
     }
 }

@@ -244,6 +244,18 @@ public class Polynomials {
         return new Pol(terms);
     }
 
+    public static Pol pol(List<Term> terms) {
+        return new Pol(terms.toArray(Term[]::new));
+    }
+
+    public static Pol add(Pol... pols) {
+        List<Term> terms = new ArrayList<>();
+        for (Pol pol : pols)
+            for (var t : pol.terms.entrySet())
+                terms.add(new Term(t.getValue(),t.getKey()));
+        return pol(terms);
+    }
+
     public static Pol mult(Pol... pols) {
         int size = pols.length;
         if (size == 0)
