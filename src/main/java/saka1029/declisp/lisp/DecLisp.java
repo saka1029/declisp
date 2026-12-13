@@ -573,17 +573,17 @@ public class DecLisp {
     }
 
     static {
-        ENV.define(sym("p+"), (Procedure) args -> polynomial(args, POLYNOMIAL_ADD_UNIT, POLYNOMIAL_ADD),
-        VT.procedure, "多項式...", "多項式を加算する。(多項式=(1 2 3)=x^2+2x+3)");
-        ENV.define(sym("p-"), (Procedure) args -> polynomial(args, POLYNOMIAL_ADD_UNIT, POLYNOMIAL_SUBTRACT),
-        VT.procedure, "多項式...", "多項式を減算する。(多項式=(1 2 3)=x^2+2x+3)");
-        ENV.define(sym("p*"), (Procedure) args -> polynomial(args, POLYNOMIAL_MULTIPLY_UNIT, POLYNOMIAL_MULTIPLY),
-        VT.procedure, "多項式...", "多項式を乗算する。(多項式=(1 2 3)=x^2+2x+3)");
-        ENV.define(sym("p/"), (Procedure) args -> polynomial(args, POLYNOMIAL_MULTIPLY_UNIT, POLYNOMIAL_DIVIDE),
-        VT.procedure, "多項式...", "多項式を除算する。(多項式=(1 2 3)=x^2+2x+3)");
-        ENV.define(sym("p%"), (Procedure) args -> polynomial(args, POLYNOMIAL_MULTIPLY_UNIT, POLYNOMIAL_MODULO),
-        VT.procedure, "多項式...", "多項式を除算した剰余を求める。(多項式=(1 2 3)=x^2+2x+3)");
-        ENV.define(sym("p^"), (Procedure) args -> {
+        ENV.define(sym("p1+"), (Procedure) args -> polynomial(args, POLYNOMIAL_ADD_UNIT, POLYNOMIAL_ADD),
+        VT.procedure, "１変数多項式...", "１変数多項式を加算する。(１変数多項式=(1 2 3)=x^2+2x+3)");
+        ENV.define(sym("p1-"), (Procedure) args -> polynomial(args, POLYNOMIAL_ADD_UNIT, POLYNOMIAL_SUBTRACT),
+        VT.procedure, "１変数多項式...", "１変数多項式を減算する。(１変数多項式=(1 2 3)=x^2+2x+3)");
+        ENV.define(sym("p1*"), (Procedure) args -> polynomial(args, POLYNOMIAL_MULTIPLY_UNIT, POLYNOMIAL_MULTIPLY),
+        VT.procedure, "１変数多項式...", "１変数多項式を乗算する。(１変数多項式=(1 2 3)=x^2+2x+3)");
+        ENV.define(sym("p1/"), (Procedure) args -> polynomial(args, POLYNOMIAL_MULTIPLY_UNIT, POLYNOMIAL_DIVIDE),
+        VT.procedure, "１変数多項式...", "１変数多項式を除算する。(１変数多項式=(1 2 3)=x^2+2x+3)");
+        ENV.define(sym("p1%"), (Procedure) args -> polynomial(args, POLYNOMIAL_MULTIPLY_UNIT, POLYNOMIAL_MODULO),
+        VT.procedure, "１変数多項式...", "１変数多項式を除算した剰余を求める。(１変数多項式=(1 2 3)=x^2+2x+3)");
+        ENV.define(sym("p1^"), (Procedure) args -> {
             int pow = toInt(dec(car(cdr(args))));
             if (pow < 0)
                 throw new DecLispException("べき数 < 0");
@@ -592,16 +592,16 @@ public class DecLisp {
             for (int i = 0; i < pow; ++i)
                 result = POLYNOMIAL_MULTIPLY.apply(result, poly);
             return list(result);
-        }, VT.procedure, "多項式 べき数", "多項式をべき乗する。");
+        }, VT.procedure, "１変数多項式 べき数", "１変数多項式をべき乗する。");
 
-        ENV.define(sym("p="), (Procedure) args -> {
+        ENV.define(sym("p1="), (Procedure) args -> {
             Expr[] poly = car(cdr(args)).array();
             BigDecimal result = BigDecimal.ZERO;
             BigDecimal value = dec(car(args));
             for (Expr k : poly)
                 result = result.multiply(value, MC).add(dec(k), MC);
             return dec(result);
-        }, VT.procedure, "値 多項式", "多項式に値を代入した結果を返す。(多項式=(1 2 3)=x^2+2x+3)");
+        }, VT.procedure, "値 １変数多項式", "１変数多項式に値を代入した結果を返す。(１変数多項式=(1 2 3)=x^2+2x+3)");
     }
 
     static LocalDate date(Expr e) {
