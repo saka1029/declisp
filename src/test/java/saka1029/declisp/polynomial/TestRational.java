@@ -6,16 +6,19 @@ import org.junit.Test;
 public class TestRational {
 
     @Test
-    public void test() {
+    public void testSum() {
+        long num = 0, den = 1;
         Rational r = Rational.ZERO;
         for (int i = 1; i <= 20; ++i) {
             Rational add = Rational.of(1, i);
             Rational sum = r.add(add);
-            System.out.println(r + " + " + add + " -> " + sum);
+            num = num * i + den;
+            den *= i;
+            assertEquals(Rational.of(num, den), sum);
+            // System.out.printf("%s + %s -> %s (%d/%d)%n", r, add, sum, num, den);
             r = sum;
         }
-        System.out.println(r + " ≒ " + r.doubleValue());
-        System.out.println(r.numerator % 11);
+        assertEquals(4L, r.numerator % 11);
     }
 
     @Test
@@ -23,18 +26,23 @@ public class TestRational {
         long den = 1;
         for (int i = 2; i <= 10; ++i)
             den *= i;
-        System.out.println(den);
+        // System.out.println(den);
+        assertEquals(3628800L, den);
         long num = 0;
         for (int i = 1; i <= 10; ++i)
             num += den / i;
-        System.out.println(num + "/" + den);
+        // System.out.println(num + "/" + den);
+        assertEquals(10628640L, num);
+        assertEquals(3628800L, den);
         for (int i = 2; i <= num; ++i)
             if (num % i == 0 && den % i == 0) {
                 num /= i;
                 den /= i;
                 --i;
             }
-        System.out.println(num + "/" + den);
+        // System.out.println(num + "/" + den);
+        assertEquals(7381L, num);
+        assertEquals(2520L, den);
     }
 
     /**
@@ -76,12 +84,15 @@ public class TestRational {
     public void testYoutube() {
         Rational left = Rational.ONE;
         for (int n = 1; n < 24; n += 2) {
-            Rational t = Rational.of(n, n + 1);
+            // Rational t = Rational.of(n, n + 1);
             Rational m = left.multiply(Rational.of(n, n + 1));
-            System.out.printf("%s = %s * %s = %s%n", m, left, t, m.doubleValue());
+            // System.out.printf("%s = %s * %s = %s%n", m, left, t, m.doubleValue());
             left = m;
         }
-        System.out.printf("left = %s = %s%n", left, left.doubleValue());
+        // System.out.printf("left = %s = %s%n", left, left.doubleValue());
+        assertEquals(676039L, left.numerator);
+        assertEquals(4194304L, left.denominator);
+        assertEquals(((double)676039L)/4194394L, left.doubleValue(), 1e-5);
     }
 
 }
