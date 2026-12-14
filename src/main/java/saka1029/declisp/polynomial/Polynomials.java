@@ -322,7 +322,7 @@ public class Polynomials {
             return Character.isLetter(ch);
         }
 
-        long digits() {
+        long parseDigits() {
             StringBuilder sb = new StringBuilder();
             while (isDigit(ch)) {
                 sb.appendCodePoint(ch);
@@ -353,7 +353,7 @@ public class Polynomials {
                 if (!isDigit(ch))
                     throw new PolException("digit expected after '^' but '%s'",
                         Character.toString(ch));
-                return digits();
+                return parseDigits();
             }
             return 1L;
         }
@@ -361,12 +361,12 @@ public class Polynomials {
         Term parsePrimary(Term term) {
             spaces();
             if (isVariable(ch)) {
-                String v = Character.toString(ch);
+                String variable = Character.toString(ch);
                 get();      // skip variable;
-                return mult(term, term(var(v, parsePower())));
+                return mult(term, term(var(variable, parsePower())));
             } else if (isDigit(ch)) {
-                Rational n = parseRational();
-                return mult(term, term(n.pow(parsePower())));
+                Rational number = parseRational();
+                return mult(term, term(number.pow(parsePower())));
             } else
                 throw new PolException("unexpected char '%s'",
                     Character.toString(ch));

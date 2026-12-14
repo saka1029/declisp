@@ -2,11 +2,12 @@
 
 ## syntax
 ```
-polynomial   = [ '+' | '-' ] term { term }
+polynomial   = [ '+' | '-' ] term { ( '+' | '-' ) term }
 term         = primary { [ '*' ] primary }
-primary      = ( variable | number ) [ power ]
-number       = rational [ '^' digits ]
+primary      = ( variable | rational ) [ power ]
+variable     = /* Character.isLetter */
 rational     = digits [ '/' digits]
 power        = '^' digits
-digits       = '0' ... '9'
+digits       = digit { digit }
+digit        = '0' ... '9'
 ```
