@@ -70,6 +70,12 @@ public final class Rational extends Number implements Comparable<Rational> {
         return new Rational(numerator * r.denominator - r.numerator * denominator, denominator * r.denominator);
     }
 
+    public Rational pow(long power) {
+        long n = (long)Math.pow(numerator, power);
+        long d = (long)Math.pow(denominator, power);
+        return of(n, d);
+    }
+
     public boolean isNaN() { return denominator == 0 && numerator == 0; }
     public boolean isInfinite() { return numerator != 0 && denominator == 0; }
     public boolean isFinite() { return denominator != 0; }

@@ -1,0 +1,18 @@
+@startuml polynomial
+class Pol {
+    Map<Map<String, Long>, Rational> terms;
+}
+class Term {
+    Rational coef
+    Map<String, Long> var
+}
+class Var {
+    String var
+    long power
+}
+class Parser {
+    int[] input
+    int index
+    int ch
+}
+@end

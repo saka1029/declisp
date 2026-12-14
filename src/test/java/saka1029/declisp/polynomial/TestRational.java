@@ -5,16 +5,24 @@ import org.junit.Test;
 
 public class TestRational {
 
+    static Rational rat(long numerator, long denominator) {
+        return Rational.of(numerator, denominator);
+    }
+
+    static Rational rat(long numerator) {
+        return Rational.of(numerator);
+    }
+
     @Test
     public void testSum() {
         long num = 0, den = 1;
         Rational r = Rational.ZERO;
         for (int i = 1; i <= 20; ++i) {
-            Rational add = Rational.of(1, i);
+            Rational add = rat(1, i);
             Rational sum = r.add(add);
             num = num * i + den;
             den *= i;
-            assertEquals(Rational.of(num, den), sum);
+            assertEquals(rat(num, den), sum);
             // System.out.printf("%s + %s -> %s (%d/%d)%n", r, add, sum, num, den);
             r = sum;
         }
@@ -63,12 +71,12 @@ public class TestRational {
     public void testキセル算() {
         Rational r = Rational.ZERO;
         for (int i = 3; i <= 9; i += 2) {
-            Rational e = Rational.of(1, i * (i + 2));
+            Rational e = rat(1, i * (i + 2));
             Rational x = r.add(e);
 //            System.out.println(r + " + " + e + " -> " + x);
             r = x;
         }
-        assertEquals(Rational.of(4, 33), r);
+        assertEquals(rat(4, 33), r);
     }
 
     @Test
@@ -84,8 +92,8 @@ public class TestRational {
     public void testYoutube() {
         Rational left = Rational.ONE;
         for (int n = 1; n < 24; n += 2) {
-            // Rational t = Rational.of(n, n + 1);
-            Rational m = left.multiply(Rational.of(n, n + 1));
+            // Rational t = rat(n, n + 1);
+            Rational m = left.multiply(rat(n, n + 1));
             // System.out.printf("%s = %s * %s = %s%n", m, left, t, m.doubleValue());
             left = m;
         }
@@ -95,4 +103,11 @@ public class TestRational {
         assertEquals(((double)676039L)/4194394L, left.doubleValue(), 1e-5);
     }
 
+    @Test
+    public void testPow() {
+        assertEquals(rat(1), rat(1).pow(3));
+        assertEquals(rat(8), rat(2).pow(3));
+        assertEquals(rat(8, 27), rat(2, 3).pow(3));
+        assertEquals(rat(8, 27), rat(2, 3).pow(3));
+    }
 }

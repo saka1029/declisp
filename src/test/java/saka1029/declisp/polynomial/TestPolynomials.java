@@ -218,6 +218,9 @@ public class TestPolynomials {
         assertEquals(pol(term(var("x"))), pol("+  x   "));
         assertEquals(pol(term(var("𩸽", 2))), pol("𩸽𩸽"));
         assertEquals(pol(term(var("x", 2)), term(-4L)), mult(pol("x+2"), pol("x-2")));
+        assertEquals(pol(term(rat(1, 3), var("x"))), pol("1/3x"));
+        assertEquals(pol(term(rat(2, 3), var("x")), term(rat(1, 2), var("y"))), pol("1/3x+2/4y+1/3x"));
+        assertEquals(pol(term(rat(1, 2), var("y"))), pol("-1/3x+2/4y+1/3x"));
     }
 
     @Test

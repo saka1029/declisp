@@ -331,7 +331,7 @@ public class Polynomials {
             return Long.parseLong(sb.toString());
         }
 
-        Rational rational() {
+        Rational parseRational() {
             StringBuilder sb = new StringBuilder();
             while (isDigit(ch)) {
                 sb.appendCodePoint(ch);
@@ -365,8 +365,8 @@ public class Polynomials {
                 get();      // skip variable;
                 return mult(term, term(var(v, parsePower())));
             } else if (isDigit(ch)) {
-                long n = digits();
-                return mult(term, term(rat((long)Math.pow(n, parsePower()))));
+                Rational n = parseRational();
+                return mult(term, term(n.pow(parsePower())));
             } else
                 throw new PolException("unexpected char '%s'",
                     Character.toString(ch));
