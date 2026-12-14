@@ -1198,6 +1198,12 @@ public class DecLisp {
             Pol result = pow(pol, pow);
             return str(result.toBinaryString());
         }, VT.procedure, "多項式 べき数", "多項式のべき数乗を求める。");
+        ENV.define(sym("p="), (Procedure) args -> {
+            Pol pol = pol(car(args).printString());
+            long pow = dec(car(cdr(args))).longValue();
+            Pol result = pow(pol, pow);
+            return str(result.toBinaryString());
+        }, VT.procedure, "多項式 べき数", "多項式のべき数乗を求める。");
     }
 
     public static Env defaultEnv() {

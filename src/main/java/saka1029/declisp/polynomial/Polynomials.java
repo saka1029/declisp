@@ -71,6 +71,10 @@ public class Polynomials {
         public String toSuperBinaryString() {
             return var + (power == 1L ? "" : superscript(power));
         }
+
+        public Rational value(Map<String , Rational> map) {
+            return map.get(var).pow(power);
+        }
     }
 
     public static Var var(String var, long power) {
@@ -163,6 +167,12 @@ public class Polynomials {
         public String toSuperBinaryString() {
             return Polynomials.toSuperBinaryString(vars, coef);
         }
+
+        public Rational value(Map<String, Rational> map) {
+            return coef.multiply(vars.entrySet().stream()
+                .map(x -> map.get(x.getKey()).pow(x.getValue()))
+                .reduce(Rational.ONE, (a, b) -> a.multiply(b)));
+        }
     }
 
     public static Term term(Rational coef, Var... vars) {
@@ -237,6 +247,14 @@ public class Polynomials {
             for (var e : terms.entrySet())
                 sb.append(Polynomials.toSuperBinaryString(e.getKey(), e.getValue()));
             return sb.toString();
+        }
+
+        public Rational value(Map<String, Rational> map) {
+            return terms.entrySet().stream()
+                .map(x -> x.getValue().multiply(x.getKey().entrySet().stream()
+                    .map(y -> map.get(y.getKey()).pow(y.getValue()))
+                    .reduce(Rational.ONE, (a, b) -> a.multiply(b))))
+                .reduce(Rational.ZERO, (a, b) -> a.add(b));
         }
     }
 

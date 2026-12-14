@@ -7,6 +7,8 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.fail;
 import static saka1029.declisp.polynomial.Polynomials.*;
 
+import java.util.Map;
+
 public class TestPolynomials {
 
     @Test
@@ -36,6 +38,14 @@ public class TestPolynomials {
     public void testVarToSuperBinaryString() {
         assertEquals("x²", var("x", 2).toSuperBinaryString());
         assertEquals("x", var("x").toSuperBinaryString());
+    }
+
+    @Test
+    public void testValue() {
+        Map<String, Rational> map = Map.of("x", rat(2), "y", rat(3));
+        assertEquals(rat(13), pol("x^2+3y").value(map));
+        assertEquals(rat(125), pow(pol("x+y"), 3).value(map));
+        assertEquals(rat(-27), pow(pol("-3x+y"), 3).value(map));
     }
 
     @Test
