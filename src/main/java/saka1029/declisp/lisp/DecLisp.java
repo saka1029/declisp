@@ -1038,10 +1038,11 @@ public class DecLisp {
         "各桁から構成される数を求める。ex. (number 1 2 3) -> 123");
     }
 
-    static String str(Expr e) {
+    static String string(Expr e) {
         String r = e.toString().replaceFirst("^\\((.*)\\)$", "$1");
         return r;
     }
+
     static Expr solveJava(Expr args, Env env) {
         Problem problem = new Problem();
         for (Expr arg : args) {
@@ -1062,9 +1063,9 @@ public class DecLisp {
                         .map(Object::toString)
                         .toArray(String[]::new));
                 else
-                    problem.constraint(str(c.cdr()));
+                    problem.constraint(string(c.cdr()));
             } else if (verb.equals(sym("code"))) {
-                problem.anyCode(str(c.cdr()));
+                problem.anyCode(string(c.cdr()));
             } else
                 throw new DecLispException("verb(var|rule|code) expected but '%s'", verb);
         }
@@ -1165,10 +1166,10 @@ public class DecLisp {
         ENV.define(sym("base"), (Procedure) args -> {
             BigInteger n = bigInt(car(args));
             int radix = toInt(dec(car(cdr(args))));
-            return new Str(n.toString(radix));
+            return str(n.toString(radix));
         }, VT.procedure, "数字 進数", "数字を進数表現の文字列に変換する。");
         ENV.define(sym("cat"), (Procedure) args -> {
-            return new Str(args.stream()
+            return str(args.stream()
                 .map(x -> x.printString())
                 .collect(Collectors.joining()));
         }, VT.procedure, "要素...", "要素を文字列として連結する。");
@@ -1181,7 +1182,7 @@ public class DecLisp {
                 .map(x -> pol(x.printString()))
                 .toArray(Pol[]::new);
             Pol pol = add(pols);
-            return new Str(pol.toBinaryString());
+            return str(pol.toBinaryString());
         }, VT.procedure, "多項式...", "多項式を足す。");
         ENV.define(sym("p*"), (Procedure) args -> {
             Pol[] pols = args.stream()
@@ -1189,13 +1190,13 @@ public class DecLisp {
                 .map(x -> pol(x.printString()))
                 .toArray(Pol[]::new);
             Pol pol = mult(pols);
-            return new Str(pol.toBinaryString());
+            return str(pol.toBinaryString());
         }, VT.procedure, "多項式...", "多項式の積を求める。");
         ENV.define(sym("p^"), (Procedure) args -> {
             Pol pol = pol(car(args).printString());
             long pow = dec(car(cdr(args))).longValue();
             Pol result = pow(pol, pow);
-            return new Str(result.toBinaryString());
+            return str(result.toBinaryString());
         }, VT.procedure, "多項式 べき数", "多項式のべき数乗を求める。");
     }
 
