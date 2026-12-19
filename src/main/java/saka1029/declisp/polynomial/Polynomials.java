@@ -123,6 +123,28 @@ public class Polynomials {
         return sb.toString();
     }
 
+    static String toLispString(Map<String, Long> vars, Rational coef) {
+        if (isZero(coef))
+            return "0";
+        if (vars.size() == 0)
+            return coef.toString();
+        StringBuilder sb = new StringBuilder();
+        if (!coef.equals(Rational.ONE) || vars.size() > 1)
+            sb.append("(*");
+        sb.append(coef.equals(Rational.ONE) ? "" : coef.equals(Rational.MINUS_ONE) ? " -" : " " + coef);
+        for (var e : vars.entrySet()) {
+            sb.append(" ");
+            if (e.getValue() > 1L)
+                sb.append("(^ ");
+            sb.append(e.getKey());
+            if (e.getValue() > 1L)
+                sb.append(" ").append(e.getValue()).append(")");
+        }
+        if (!coef.equals(Rational.ONE) || vars.size() > 1)
+            sb.append(")");
+        return sb.toString().trim();
+    }
+
     public static class Term {
         final Rational coef;
         final Map<String, Long> vars;
@@ -166,6 +188,10 @@ public class Polynomials {
 
         public String toSuperBinaryString() {
             return Polynomials.toSuperBinaryString(vars, coef);
+        }
+
+        public String toLispString() {
+            return Polynomials.toLispString(vars, coef);
         }
 
         public Rational value(Map<String, Rational> map) {

@@ -83,6 +83,18 @@ public class TestPolynomials {
     }
 
     @Test
+    public void testTermToLispString() {
+        assertEquals("3", term(3).toLispString());
+        assertEquals("x", term(var("x")).toLispString());
+        assertEquals("(* 1/3 x)", term(rat(1, 3), var("x")).toLispString());
+        assertEquals("(* 3 x)", term(3, var("x")).toLispString());
+        assertEquals("(^ x 3)", term(var("x", 3)).toLispString());
+        assertEquals("(* 3 (^ x 3))", term(3, var("x", 3)).toLispString());
+        assertEquals("(* (^ x 2) (^ y 3))", term(var("x", 2), var("y", 3)).toLispString());
+        assertEquals("(* 3 (^ x 2) (^ y 3))", term(3, var("x", 2), var("y", 3)).toLispString());
+    }
+
+    @Test
     public void testTermToBinaryString() {
         assertEquals("+1", term().toBinaryString());
         assertEquals("+0", term(0).toBinaryString());
