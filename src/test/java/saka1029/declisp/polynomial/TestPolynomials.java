@@ -89,6 +89,8 @@ public class TestPolynomials {
         assertEquals("(* 1/3 x)", term(rat(1, 3), var("x")).toLispString());
         assertEquals("(* 3 x)", term(3, var("x")).toLispString());
         assertEquals("(^ x 3)", term(var("x", 3)).toLispString());
+        assertEquals("(* -1 x)", term(-1, var("x")).toLispString());
+        assertEquals("(* -1 (^ x 2))", term(-1, var("x", 2)).toLispString());
         assertEquals("(* 3 (^ x 3))", term(3, var("x", 3)).toLispString());
         assertEquals("(* (^ x 2) (^ y 3))", term(var("x", 2), var("y", 3)).toLispString());
         assertEquals("(* 3 (^ x 2) (^ y 3))", term(3, var("x", 2), var("y", 3)).toLispString());
@@ -175,6 +177,20 @@ public class TestPolynomials {
         assertEquals("+3x²", pol(term(3, var("x", 2))).toSuperBinaryString());
         assertEquals("+9x²y³", pol(term(9, var("x", 2), var("y", 3))).toSuperBinaryString());
         assertEquals("+9x²y³+8", pol(term(9, var("x", 2), var("y", 3)), term(8)).toSuperBinaryString());
+    }
+
+    @Test
+    public void testPolToLispString() {
+        assertEquals("0", pol().toLispString());
+        assertEquals("0", pol(term(0)).toLispString());
+        assertEquals("3", pol(term(3)).toLispString());
+        assertEquals("x", pol(term(var("x"))).toLispString());
+        assertEquals("(* -1 x)", pol(term(-1, var("x"))).toLispString());
+        assertEquals("0", pol(term(3), term(-3)).toLispString());
+        assertEquals("(^ x 2)", pol(term(var("x", 2))).toLispString());
+        assertEquals("(* 3 (^ x 2))", pol(term(3, var("x", 2))).toLispString());
+        assertEquals("(* 9 (^ x 2) (^ y 3))", pol(term(9, var("x", 2), var("y", 3))).toLispString());
+        assertEquals("(+ (* 9 (^ x 2) (^ y 3)) 8)", pol(term(9, var("x", 2), var("y", 3)), term(8)).toLispString());
     }
 
     @Test

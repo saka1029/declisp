@@ -131,7 +131,7 @@ public class Polynomials {
         StringBuilder sb = new StringBuilder();
         if (!coef.equals(Rational.ONE) || vars.size() > 1)
             sb.append("(*");
-        sb.append(coef.equals(Rational.ONE) ? "" : coef.equals(Rational.MINUS_ONE) ? " -" : " " + coef);
+        sb.append(coef.equals(Rational.ONE) ? "" : " " + coef);
         for (var e : vars.entrySet()) {
             sb.append(" ");
             if (e.getValue() > 1L)
@@ -273,6 +273,19 @@ public class Polynomials {
             for (var e : terms.entrySet())
                 sb.append(Polynomials.toSuperBinaryString(e.getKey(), e.getValue()));
             return sb.toString();
+        }
+
+        public String toLispString() {
+            if (terms.size() == 0)
+                return "0";
+            else if (terms.size() == 1) {
+                var first = terms.entrySet().iterator().next();
+                return Polynomials.toLispString(first.getKey(), first.getValue());
+            }
+            StringBuilder sb = new StringBuilder("(+");
+            for (var e : terms.entrySet())
+                sb.append(" ").append(Polynomials.toLispString(e.getKey(), e.getValue()));
+            return sb.append(")").toString();
         }
 
         public Rational value(Map<String, Rational> map) {
