@@ -529,7 +529,7 @@ public class Polynomials {
 
         public Pol parsePol() {
             spaces();
-            return null;
+                return null;
         }
     }
 }
