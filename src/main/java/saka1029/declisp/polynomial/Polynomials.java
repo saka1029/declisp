@@ -464,4 +464,72 @@ public class Polynomials {
     public static Pol pol(String input) {
         return new Parser(input).parsePol();
     }
+
+    public static class LispParser {
+        final int[] input;
+        int index = 0, ch;
+
+        LispParser(String input) {
+            this.input = input.codePoints().toArray();
+            get();
+        }
+
+        int get() {
+            return ch = index < input.length ? input[index++] : -1;
+        }
+
+        void spaces() {
+            while (Character.isWhitespace(ch))
+                get();
+        }
+
+        boolean eat(int expect) {
+            spaces();
+            if (ch == expect) {
+                get();
+                return true;
+            }
+            return false;
+        }
+
+        static boolean isDigit(int ch) {
+            return ch >= '0' && ch <= '9';
+        }
+
+        static boolean isVariable(int ch) {
+            return Character.isLetter(ch);
+        }
+
+        long parseDigits() {
+            StringBuilder sb = new StringBuilder();
+            while (isDigit(ch)) {
+                sb.appendCodePoint(ch);
+                get();
+            }
+            return Long.parseLong(sb.toString());
+        }
+
+        Rational parseRational() {
+            eat('+');
+            eat('-');
+            StringBuilder sb = new StringBuilder();
+            while (isDigit(ch)) {
+                sb.appendCodePoint(ch);
+                get();
+            }
+            if (eat('/')) {
+                sb.appendCodePoint('/');
+                while (isDigit(ch)) {
+                    sb.appendCodePoint(ch);
+                    get();
+                }
+            }
+            return Rational.parseRational(sb.toString());
+        }
+
+        public Pol parsePol() {
+            spaces();
+            return null;
+        }
+    }
 }
