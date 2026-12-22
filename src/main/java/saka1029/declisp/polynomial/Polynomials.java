@@ -7,6 +7,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import saka1029.declisp.lisp.DecLispException;
+
 public class Polynomials {
 
     private Polynomials() {}
@@ -505,6 +507,13 @@ public class Polynomials {
             return ch >= '0' && ch <= '9';
         }
 
+        static boolean isRational(int ch) {
+            return switch (ch) {
+                case '+', '-' -> true;
+                default -> isDigit(ch);
+            };
+        }
+
         static boolean isVariable(int ch) {
             return Character.isLetter(ch);
         }
@@ -536,12 +545,63 @@ public class Polynomials {
             return Rational.parseRational(sb.toString());
         }
 
+        public Term parsePrimary(boolean powered) {
+            spaces();
+            if (isVariable(ch)) {
+                String var = Character.toString(ch);
+                if (powered)
+                    return term(var(var, parseDigits()));
+                else
+                    return term(var(var));
+            } else if (isRational(ch)) {
+                Rational rat = parseRational();
+                if (powered)
+                    return term(rat.pow(parseDigits()));
+                else
+                    return term(rat);
+            } else
+                throw new DecLispException("variable or rational expected");
+        }
+
+        public Term parsePower() {
+            if (eat('(' , '~')) {
+                Term term = parsePrimary(true);
+                if (!eat(')'))
+                    throw new DecLispException("')' expected");
+                return term;
+            } else 
+                return parsePrimary(false);
+        }
+
         public Term parseTerm() {
-            return null;
+            if (eat('(' , '*')) {
+                Term term = parsePower();
+                spaces();
+                while (ch != -1 && ch != ')') {
+                    term = Polynomials.mult(term, parsePower());
+                    spaces();
+                }
+                if (!eat(')'))
+                    throw new DecLispException("')' expected");
+                return term;
+            } else
+                return parsePower();
         }
 
         public Pol parsePol() {
-            return null;
+            if (eat('(' , '+')) {
+                List<Term> terms = new ArrayList<>();
+                terms.add(parseTerm());
+                spaces();
+                while (ch != -1 && ch != ')') {
+                    terms.add(parseTerm());
+                    spaces();
+                }
+                if (!eat(')'))
+                    throw new DecLispException("')' expected");
+                return pol(terms.toArray(Term[]::new));
+            } else
+                return pol(parseTerm());
         }
     }
 }

@@ -16,7 +16,7 @@ digit        = '0' ... '9'
 ```
 pol      = trem | '(' '+' term { term } ')'
 term     = power | '(' '*' power { power } ')'
-power    = primary | '(' '^' primary ')'
+power    = primary | '(' '^' primary digits ')'
 primary  = variable | rational
 variable = /* Character.isLetter */
 rational = [ '+' | '-' ] digits [ '/' digits]

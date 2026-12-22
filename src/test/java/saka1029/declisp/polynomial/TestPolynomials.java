@@ -291,7 +291,9 @@ public class TestPolynomials {
         LispParser parser = new LispParser(" (  *  P )");
         assertFalse(parser.eat('(', '+'));
         assertTrue(parser.eat('(', '*'));
-        assertTrue(parser.eat('P'));
+        parser.spaces();
+        assertEquals('P', parser.ch);
+        parser.get();
         assertTrue(parser.eat(')'));
         assertEquals(-1, parser.ch);
     }
