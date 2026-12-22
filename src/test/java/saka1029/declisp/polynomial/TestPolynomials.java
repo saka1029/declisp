@@ -293,5 +293,6 @@ public class TestPolynomials {
         assertTrue(parser.eat('(', '*'));
         assertTrue(parser.eat('P'));
         assertTrue(parser.eat(')'));
+        assertEquals(-1, parser.ch);
     }
 }
