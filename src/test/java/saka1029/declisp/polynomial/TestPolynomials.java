@@ -316,4 +316,25 @@ public class TestPolynomials {
         assertEquals(pol(term(rat(2, 3), var("x")), term(rat(1, 2), var("y"))), lispPol("(+ (* 1/3 x) (* 2/4 y) (* 1/3 x))"));
         assertEquals(pol(term(rat(1, 2), var("y"))), lispPol("(+ (* -1/3 x) (* 2/4 y) (* 1/3 x))"));
     }
+
+    @Test
+    public void testLispPerserString() {
+        assertEquals("-1", lispPol("-1").toLispString());
+        assertEquals("(* -3 x)", lispPol("(* -3 x)").toLispString());
+        assertEquals("-8", lispPol("(^ -2 3)").toLispString());
+        assertEquals("(^ x 2)", lispPol("(^ x 2)").toLispString());
+        assertEquals("(* -3 (^ x 2))", lispPol("(* -3 (^ x 2))").toLispString());
+        assertEquals("(+ (^ x 2) x 1)", lispPol("(+ (^ x 2) x 1)").toLispString());
+        assertEquals("(* 2 (^ x 2) (^ y 3))", lispPol("(* 2 (^ x 2)(^ y 3))").toLispString());
+        assertEquals("(* -3 x)", lispPol("(* x -3)").toLispString());
+        assertEquals("(+ (* -3 x) -2)", lispPol("(+ (* -3 x) -2)").toLispString());
+        assertEquals("(* -2 (^ x 5))", lispPol("(* -1 (^ x 3) 2 (^ x 2))").toLispString());
+        assertEquals("x", lispPol("(+ x)").toLispString());
+        assertEquals("x", lispPol("(+  x   )").toLispString());
+        assertEquals("(^ 𩸽 2)", lispPol("(* 𩸽 𩸽)").toLispString());
+        assertEquals("(+ (^ x 2) -4)", mult(lispPol("(+ x 2)"), lispPol("(+ x -2)")).toLispString());
+        assertEquals("(* 1/3 x)", lispPol("(* 1/3 x)").toLispString());
+        assertEquals("(+ (* 2/3 x) (* 1/2 y))", lispPol("(+ (* 1/3 x) (* 2/4 y) (* 1/3 x))").toLispString());
+        assertEquals("(* 1/2 y)", lispPol("(+ (* -1/3 x) (* 2/4 y) (* 1/3 x))").toLispString());
+    }
 }
