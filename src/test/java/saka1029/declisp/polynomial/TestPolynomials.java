@@ -3,6 +3,7 @@ package saka1029.declisp.polynomial;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -276,6 +277,7 @@ public class TestPolynomials {
         } catch (PolException x) {
             assertEquals("unexpected char '%'", x.getMessage());
         }
+       
         try {
             pol("x %");
             fail();
@@ -285,11 +287,11 @@ public class TestPolynomials {
     }
 
     @Test
-    public void testLispPerser() {
-        LispParser parser = new LispParser(" (  + T )");
-        assertTrue(parser.eat('('));
-        assertTrue(parser.peeker.reset().eatable('+'));
-        assertTrue(parser.peeker.eatable('T'));
-        assertTrue(parser.peeker.eatable(')'));
+    public void testLispPerserEat() {
+        LispParser parser = new LispParser(" (  *  P )");
+        assertFalse(parser.eat('(', '+'));
+        assertTrue(parser.eat('(', '*'));
+        assertTrue(parser.eat('P'));
+        assertTrue(parser.eat(')'));
     }
 }

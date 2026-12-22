@@ -23,3 +23,12 @@ rational = [ '+' | '-' ] digits [ '/' digits]
 digits   = digit { digit }
 digit    = '0' ... '9'
 ```
+
+## start symbol
+pol      : Character.isLetter, '+', '-', digit, "(^", "(*", "(+" 
+term     : Character.isLetter, '+', '-', digit, "(^", "(*"
+power    : Character.isLetter, '+', '-', digit, "(^"
+primary  : Character.isLetter, '+', '-', digit
+variable : Character.isLetter
+rational : '+', '-', digit
+digits   : digit
