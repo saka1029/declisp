@@ -4,6 +4,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static saka1029.declisp.polynomial.Polynomials.*;
 
@@ -281,5 +282,14 @@ public class TestPolynomials {
         } catch (PolException x) {
             assertEquals("extra string '%'", x.getMessage());
         }
+    }
+
+    @Test
+    public void testLispPerser() {
+        LispParser parser = new LispParser(" (  + T )");
+        assertTrue(parser.eat('('));
+        assertTrue(parser.peeker.reset().eatable('+'));
+        assertTrue(parser.peeker.eatable('T'));
+        assertTrue(parser.peeker.eatable(')'));
     }
 }

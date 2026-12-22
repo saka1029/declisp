@@ -466,20 +466,54 @@ public class Polynomials {
     }
 
     public static class LispParser {
+        class Peeker {
+            int forward;
+            int ch;
+
+            Peeker() {
+                reset();
+            }
+
+            public Peeker reset() {
+                forward = 0;
+                get();
+                return this;
+            }
+
+            public int get() {
+                return ch = index + forward < input.length ? input[index + forward++] : -1;
+            }
+
+            public boolean eatable(int expect) {
+                while (isSpace(ch))
+                    get();
+                if (ch == expect) {
+                    get();
+                    return true;
+                }
+                return false;
+            }
+        }
         final int[] input;
         int index = 0, ch;
+        final Peeker peeker;
 
         LispParser(String input) {
             this.input = input.codePoints().toArray();
             get();
+            peeker = new Peeker();
         }
 
         int get() {
             return ch = index < input.length ? input[index++] : -1;
         }
 
+        static boolean isSpace(int ch) {
+            return Character.isWhitespace(ch);
+        }
+
         void spaces() {
-            while (Character.isWhitespace(ch))
+            while (isSpace(ch))
                 get();
         }
 
@@ -491,6 +525,7 @@ public class Polynomials {
             }
             return false;
         }
+
 
         static boolean isDigit(int ch) {
             return ch >= '0' && ch <= '9';
@@ -529,7 +564,7 @@ public class Polynomials {
 
         public Pol parsePol() {
             spaces();
-                return null;
+            return null;
         }
     }
 }
