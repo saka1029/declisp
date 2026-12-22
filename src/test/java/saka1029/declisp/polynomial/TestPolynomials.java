@@ -291,10 +291,29 @@ public class TestPolynomials {
         LispParser parser = new LispParser(" (  *  P )");
         assertFalse(parser.eat('(', '+'));
         assertTrue(parser.eat('(', '*'));
-        parser.spaces();
-        assertEquals('P', parser.ch);
-        parser.get();
+        assertTrue(parser.eat('P'));
         assertTrue(parser.eat(')'));
         assertEquals(-1, parser.ch);
+    }
+
+    @Test
+    public void testLispPerser() {
+        assertEquals(pol(term(-1L)), lispPol("-1"));
+        assertEquals(pol(term(-3L, var("x"))), lispPol("(* -3 x)"));
+        assertEquals(pol(term(-8L)), lispPol("(^ -2 3)"));
+        assertEquals(pol(term(var("x", 2))), lispPol("(^ x 2)"));
+        assertEquals(pol(term(-3L, var("x", 2))), lispPol("(* -3 (^ x 2))"));
+        assertEquals(pol(term(var("x", 2)), term(var("x")), term(1)), lispPol("(+ (^ x 2) x 1)"));
+        assertEquals(pol(term(2, var("x", 2), var("y", 3))), lispPol("(* 2 (^ x 2)(^ y 3))"));
+        assertEquals(pol(term(-3L, var("x"))), lispPol("(* x -3)"));
+        assertEquals(pol(term(-3L, var("x")), term(-2L)), lispPol("(+ (* -3 x) -2)"));
+        assertEquals(pol(term(-2L, var("x", 5))), lispPol("(* -1 (^ x 3) 2 (^ x 2))"));
+        assertEquals(pol(term(var("x"))), lispPol("(+ x)"));
+        assertEquals(pol(term(var("x"))), lispPol("(+  x   )"));
+        assertEquals(pol(term(var("𩸽", 2))), lispPol("(* 𩸽 𩸽)"));
+        assertEquals(pol(term(var("x", 2)), term(-4L)), mult(lispPol("(+ x 2)"), lispPol("(+ x -2)")));
+        assertEquals(pol(term(rat(1, 3), var("x"))), lispPol("(* 1/3 x)"));
+        assertEquals(pol(term(rat(2, 3), var("x")), term(rat(1, 2), var("y"))), lispPol("(+ (* 1/3 x) (* 2/4 y) (* 1/3 x))"));
+        assertEquals(pol(term(rat(1, 2), var("y"))), lispPol("(+ (* -1/3 x) (* 2/4 y) (* 1/3 x))"));
     }
 }

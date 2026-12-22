@@ -528,9 +528,9 @@ public class Polynomials {
         }
 
         Rational parseRational() {
-            eat('+');
-            eat('-');
             StringBuilder sb = new StringBuilder();
+            if (eat('+')) sb.append("+");
+            if (eat('-')) sb.append("-");
             while (isDigit(ch)) {
                 sb.appendCodePoint(ch);
                 get();
@@ -549,12 +549,15 @@ public class Polynomials {
             spaces();
             if (isVariable(ch)) {
                 String var = Character.toString(ch);
+                get();   // skip variable
+                spaces();
                 if (powered)
                     return term(var(var, parseDigits()));
                 else
                     return term(var(var));
             } else if (isRational(ch)) {
                 Rational rat = parseRational();
+                spaces();
                 if (powered)
                     return term(rat.pow(parseDigits()));
                 else
@@ -564,7 +567,7 @@ public class Polynomials {
         }
 
         public Term parsePower() {
-            if (eat('(' , '~')) {
+            if (eat('(' , '^')) {
                 Term term = parsePrimary(true);
                 if (!eat(')'))
                     throw new DecLispException("')' expected");
@@ -603,5 +606,9 @@ public class Polynomials {
             } else
                 return pol(parseTerm());
         }
+    }
+
+    public static Pol lispPol(String input) {
+        return new LispParser(input).parsePol();
     }
 }
