@@ -1175,29 +1175,34 @@ public class DecLisp {
         }, VT.procedure, "要素...", "要素を文字列として連結する。");
     }
 
-    static Pol[] pols(Expr args) {
+    static Pol[] pols(Expr args) {  // Expr -> Pol[]
         return args.stream()
             // .peek(x -> { if (!(x instanceof Str)) throw new DecLispException("string required"); })
             .map(x -> lispPol(x.printString()))
             .toArray(Pol[]::new);
     }
+
+    static Expr expr(Pol pol) {
+        return read(pol.toLispString());
+    }
+
     static {    // Polynomial
         ENV.define(sym("p+"), (Procedure) args -> {
             Pol[] pols = pols(args);
             Pol pol = add(pols);
-            return str(pol.toLispString());
+            return expr(pol);
         }, VT.procedure, "多項式...", "多項式を足す。");
         ENV.define(sym("p*"), (Procedure) args -> {
             Pol[] pols = pols(args);
             Pol pol = mult(pols);
-            return str(pol.toLispString());
+            return expr(pol);
         }, VT.procedure, "多項式...", "多項式の積を求める。");
         ENV.define(sym("p^"), (Procedure) args -> {
             Pol[] pols = pols(args);
             Pol pol = pols[0];
             long pow = dec(car(cdr(args))).longValue();
             Pol result = pow(pol, pow);
-            return str(result.toLispString());
+            return expr(result);
         }, VT.procedure, "多項式 べき数", "多項式のべき数乗を求める。");
         // ENV.define(sym("p="), (Procedure) args -> {
         //     Pol pol = pol(car(args).printString());
