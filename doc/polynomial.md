@@ -12,7 +12,16 @@ digits       = digit { digit }
 digit        = '0' ... '9'
 ```
 
-## lisp syntax
+## lisp
+
+### 表記法
+
+変数は1文字(Character.idLetter)で表記する。
+係数はRationalで表記する。
+べき乗は自然数乗のみとする。
+演算子は+, *, ^のみが使える。（マイナスは使えない）
+
+### syntax
 ```
 pol      = trem | '(' '+' term { term } ')'
 term     = power | '(' '*' power { power } ')'
@@ -24,7 +33,7 @@ digits   = digit { digit }
 digit    = '0' ... '9'
 ```
 
-## start symbol
+### start symbol
 pol      : Character.isLetter, '+', '-', digit, "(^", "(*", "(+" 
 term     : Character.isLetter, '+', '-', digit, "(^", "(*"
 power    : Character.isLetter, '+', '-', digit, "(^"
